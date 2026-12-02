@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        function isExtensionSource(str) {
+          return typeof str === 'string' && str.indexOf('chrome-extension://') !== -1;
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            var stack = e.error && e.error.stack ? String(e.error.stack) : '';
+            if (isExtensionSource(e.filename) || isExtensionSource(stack)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            var r = e.reason;
+            var stack = r && r.stack ? String(r.stack) : '';
+            var msg = r && r.message ? String(r.message) : '';
+            if (isExtensionSource(stack) || msg.indexOf('Failed to connect to MetaMask') !== -1) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>Bullion &amp; Block Macro Desk — XAU/USD &amp; BTC Intelligence</title>
+    <meta
+      name="description"
+      content="Real-time XAU/USD and Bitcoin macro intelligence desk with live RSS news wires, automated US economic calendar, actual vs forecast surprise calculator, AI predictions, conditional trading signals, and GitHub/Blogger export."
+    />
+    <meta property="og:title" content="Bullion &amp; Block Macro Desk — XAU/USD &amp; BTC Intelligence" />
+    <meta
+      property="og:description"
+      content="Real-time XAU/USD and Bitcoin macro intelligence desk with live RSS news wires, automated US economic calendar, surprise calculator, AI predictions, and conditional trading signals."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-amber-500/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
