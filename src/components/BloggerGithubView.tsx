@@ -428,9 +428,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm install --no-audit --no-fund
       - run: npm test && npm run lint
-      - run: VITE_BASE_PATH=./ npm run build
+      - env:
+          VITE_BASE_PATH: ./
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

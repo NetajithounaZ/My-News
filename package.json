@@ -1,7 +1,14 @@
 {
-  "name": "react-example",
-  "private": true,
-  "version": "0.0.0",
+  "name": "my-news-macro-desk",
+  "private": false,
+  "version": "1.0.0",
+  "description": "Real-time XAU/USD, BTC/USD, and US macro intelligence desk with live RSS wires, economic calendar, surprise calculator, Gemini AI predictions, conditional trading signals, and Blogger/GitHub export.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NetajithounaZ/My-News.git"
+  },
+  "homepage": "https://netajithounaz.github.io/My-News/",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
@@ -10,7 +17,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/utils/macroEngine.test.ts src/utils/rssSanitizer.test.ts src/utils/staticMarketClient.test.ts"
+    "test": "tsx --test src/utils/macroEngine.test.ts src/utils/rssSanitizer.test.ts src/utils/staticMarketClient.test.ts src/utils/bloggerExport.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -30,7 +37,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
