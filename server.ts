@@ -721,7 +721,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Bullion & Block Macro Desk listening on http://localhost:${PORT}`);
+    console.log(`My News listening on http://localhost:${PORT}`);
   });
 }
 

@@ -42,7 +42,7 @@ export const BloggerGithubView: React.FC<BloggerGithubViewProps> = ({
 
   const bloggerSnippet = useMemo(() => generateBloggerHtmlWidget(config), [config]);
   const readmeContent = useMemo(
-    () => generateGitHubReadme('Bullion & Block Macro Desk'),
+    () => generateGitHubReadme('My News'),
     []
   );
 

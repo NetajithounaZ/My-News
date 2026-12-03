@@ -21,7 +21,7 @@ test('generateBloggerHtmlWidget escapes HTML in title and includes browser fallb
 });
 
 test('generateGitHubReadme points to NetajithounaZ/My-News repository and live Pages URL', () => {
-  const readme = generateGitHubReadme('Bullion & Block Macro Desk');
+  const readme = generateGitHubReadme('My News');
   assert.ok(readme.includes('https://github.com/NetajithounaZ/My-News'));
   assert.ok(readme.includes('https://netajithounaz.github.io/My-News/'));
 });

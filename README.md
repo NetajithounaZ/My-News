@@ -1,4 +1,4 @@
-# Bullion & Block Macro Desk (`My-News`)
+# My News — XAU/USD, BTC/USD & US Macro Intelligence
 
 Live **Gold (XAU/USD)**, **Bitcoin (BTC/USD)**, and **US Dollar Index (DXY)** macro intelligence workstation built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Express**, and **Gemini AI (`@google/genai`)**.
 

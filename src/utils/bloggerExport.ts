@@ -17,7 +17,7 @@ export function generateBloggerHtmlWidget(config: BloggerWidgetConfig): string {
   const muted = isDark ? '#94a3b8' : '#64748b';
   const subBg = isDark ? '#1e293b' : '#f8fafc';
 
-  return `<!-- Bullion & Block Macro Desk — Blogger.com HTML/JavaScript Gadget -->
+  return `<!-- My News — Blogger.com HTML/JavaScript Gadget -->
 <div id="bb-macro-widget" style="font-family: 'DM Sans', system-ui, -apple-system, sans-serif; background:${bg}; color:${text}; border:1px solid ${border}; border-radius:10px; padding:16px; max-width:100%; box-sizing:border-box;">
   <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid ${border}; padding-bottom:10px; margin-bottom:12px;">
     <strong style="font-size:15px; letter-spacing:-0.01em;">${escapeHtml(config.title)}</strong>
