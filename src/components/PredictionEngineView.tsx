@@ -150,7 +150,7 @@ export const PredictionEngineView: React.FC<PredictionEngineViewProps> = ({
       if (!contentType.includes('application/json')) {
         throw new Error(
           deploymentMode === 'static'
-            ? 'Static GitHub Pages hosting cannot run server-side Gemini AI calls. Connect your deployed Express backend URL in Export, while using the live Surprise Calculator & Trading Signals below.'
+            ? 'Static GitHub Pages hosting cannot run server-side Gemini AI calls. Use the live Surprise Calculator & Trading Signals below, or run the Express server for Gemini AI analysis.'
             : 'AI backend endpoint did not return JSON.'
         );
       }

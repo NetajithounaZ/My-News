@@ -3,7 +3,6 @@ import {
   Activity,
   BellRing,
   CalendarDays,
-  Code2,
   Moon,
   RefreshCw,
   ShieldCheck,
@@ -16,7 +15,6 @@ import { RssWirePanel } from './components/RssWirePanel';
 import { EconomicCalendarView } from './components/EconomicCalendarView';
 import { PredictionEngineView } from './components/PredictionEngineView';
 import { AccuracyAndAlertsView } from './components/AccuracyAndAlertsView';
-import { BloggerGithubView } from './components/BloggerGithubView';
 import {
   INITIAL_ACCURACY_RECORDS,
   buildInitialAlertRules,
@@ -37,7 +35,7 @@ import type {
   RssNewsItem,
 } from './types/macro';
 
-type ActiveTab = 'overview' | 'calendar' | 'predictor' | 'accuracy' | 'export';
+type ActiveTab = 'overview' | 'calendar' | 'predictor' | 'accuracy';
 
 const STORAGE_KEYS = {
   RECORDS: 'bb_accuracy_records_v1',
@@ -52,7 +50,6 @@ const NAV_ITEMS: Array<{ id: ActiveTab; label: string; icon: React.ComponentType
   { id: 'calendar', label: 'Calendar', icon: CalendarDays },
   { id: 'predictor', label: 'Predictor', icon: TrendingUp },
   { id: 'accuracy', label: 'Accuracy', icon: ShieldCheck },
-  { id: 'export', label: 'Export', icon: Code2 },
 ];
 
 export default function App() {
@@ -61,7 +58,7 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     return localStorage.getItem(STORAGE_KEYS.THEME) === 'dark';
   });
-  const [apiBaseUrl, setApiBaseUrl] = useState<string>(() => {
+  const [apiBaseUrl] = useState<string>(() => {
     if (typeof window === 'undefined') return '';
     return localStorage.getItem(STORAGE_KEYS.API_BASE) || '';
   });
@@ -583,7 +580,7 @@ export default function App() {
         <main className="flex-1 min-w-0 p-4 lg:p-6 max-w-[1360px] mx-auto w-full space-y-6">
           {/* Mobile Tab Bar & Theme Switch */}
           <div className="flex md:hidden items-center justify-between gap-2">
-            <div className="flex-1 min-w-0 grid grid-cols-5 gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800">
+            <div className="flex-1 min-w-0 grid grid-cols-4 gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800">
               {NAV_ITEMS.map((item) => (
                 <button
                   key={item.id}
@@ -725,10 +722,10 @@ export default function App() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => setActiveTab('export')}
+                        onClick={() => setActiveTab('accuracy')}
                         className="font-semibold text-slate-700 dark:text-slate-300 hover:underline cursor-pointer"
                       >
-                        Blogger &amp; GitHub Export
+                        Accuracy &amp; Alerts
                       </button>
                     </div>
                   </article>
@@ -780,17 +777,6 @@ export default function App() {
               onResolveRecord={handleResolveRecord}
               onUpdateAlertRule={handleUpdateAlertRule}
               onTriggerTestAlert={handleTriggerTestAlert}
-            />
-          )}
-
-          {activeTab === 'export' && (
-            <BloggerGithubView
-              quotes={quotes}
-              events={events}
-              news={newsItems}
-              apiBaseUrl={apiBaseUrl}
-              onApiBaseUrlChange={setApiBaseUrl}
-              deploymentMode={deploymentMode}
             />
           )}
         </main>
